@@ -1,0 +1,21 @@
+<script>
+// 不蒜子备用方案
+if (typeof BusuanziCallback === 'undefined') {
+  window.BusuanziCallback = function() {
+    // 手动设置数值
+    var elements = {
+      'busuanzi_value_site_uv': '1000+',
+      'busuanzi_value_site_pv': '10000+',
+      'busuanzi_value_page_pv': '100+'
+    };
+    
+    for (var id in elements) {
+      var el = document.getElementById(id);
+      if (el) el.innerText = elements[id];
+    }
+  };
+  
+  // 延迟执行回调
+  setTimeout(BusuanziCallback, 2000);
+}
+</script>

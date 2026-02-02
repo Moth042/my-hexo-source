@@ -1,0 +1,29 @@
+<!-- source/_data/head.njk -->
+{% if theme.mathjax.enable %}
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true,
+    packages: {'[+]': ['ams', 'mathtools', 'physics']},
+    macros: {
+      '\\\\': '\\\\\\\\'  // 注意：这里键是'\\\\'而不是'\\'
+    }
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  loader: {
+    load: ['[tex]/ams', '[tex]/mathtools', '[tex]/physics']
+  },
+  startup: {
+    ready: () => {
+      console.log('MathJax 3 加载完成');
+      MathJax.startup.defaultReady();
+    }
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% endif %}
